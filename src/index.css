@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Fredoka+One&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables */
+:root {
+  --mushroom-primary: #ed7c4a;
+  --mushroom-secondary: #22c55e;
+  --forest-light: #dcfce7;
+  --earth-warm: #f4f0e6;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-forest-50 via-earth-50 to-mushroom-50 min-h-screen font-mushroom;
+    background-attachment: fixed;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Mushroom Button */
+  .btn-mushroom {
+    @apply bg-gradient-to-r from-mushroom-500 to-mushroom-600 hover:from-mushroom-600 hover:to-mushroom-700 
+           text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-xl 
+           transform hover:scale-105 transition-all duration-300 ease-out
+           focus:outline-none focus:ring-4 focus:ring-mushroom-300;
+  }
+  
+  .btn-forest {
+    @apply bg-gradient-to-r from-forest-500 to-forest-600 hover:from-forest-600 hover:to-forest-700 
+           text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-xl 
+           transform hover:scale-105 transition-all duration-300 ease-out
+           focus:outline-none focus:ring-4 focus:ring-forest-300;
+  }
+  
+  .btn-outline-mushroom {
+    @apply border-2 border-mushroom-500 text-mushroom-600 hover:bg-mushroom-500 hover:text-white 
+           font-semibold py-3 px-6 rounded-full shadow-md hover:shadow-lg 
+           transform hover:scale-105 transition-all duration-300 ease-out
+           focus:outline-none focus:ring-4 focus:ring-mushroom-300;
+  }
+
+  /* Card Styles */
+  .card-mushroom {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl 
+           border border-white/20 transition-all duration-300 ease-out
+           hover:transform hover:scale-[1.02];
+  }
+  
+  .card-forest {
+    @apply bg-gradient-to-br from-forest-50/90 to-forest-100/90 backdrop-blur-sm 
+           rounded-2xl shadow-lg hover:shadow-xl border border-forest-200/50 
+           transition-all duration-300 ease-out hover:transform hover:scale-[1.02];
+  }
+
+  /* Input Styles */
+  .input-mushroom {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 
+           focus:border-mushroom-400 focus:ring-4 focus:ring-mushroom-100 
+           bg-white/80 backdrop-blur-sm transition-all duration-300 ease-out
+           placeholder:text-gray-400;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-gray-700 hover:text-mushroom-600 font-medium transition-colors duration-200
+           relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 
+           after:bg-mushroom-500 after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Mushroom Decorations */
+  .mushroom-decoration {
+    @apply relative;
+  }
+  
+  .mushroom-decoration::before {
+    content: '🍄';
+    @apply absolute -top-2 -right-2 text-2xl animate-bounce-slow;
+  }
+
+  /* Loading Spinner */
+  .spinner-mushroom {
+    @apply inline-block w-8 h-8 border-4 border-mushroom-200 border-t-mushroom-600 rounded-full animate-spin;
+  }
+
+  /* Floating Elements */
+  .float-element {
+    @apply animate-float;
+  }
+
+  /* Glow Effect */
+  .glow-mushroom {
+    @apply animate-glow;
+  }
+
+  /* Game UI */
+  .game-button {
+    @apply bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600
+           text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:shadow-xl
+           transform hover:scale-105 active:scale-95 transition-all duration-200
+           border-2 border-yellow-300 hover:border-yellow-400;
+  }
+  
+  .game-card {
+    @apply bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl p-4 shadow-md
+           border-2 border-purple-200 hover:border-purple-300 transition-all duration-300
+           hover:shadow-lg transform hover:scale-[1.02];
+  }
+
+  /* Achievement Badge */
+  .achievement-badge {
+    @apply bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600
+           text-white font-bold px-3 py-1 rounded-full text-sm shadow-lg
+           animate-pulse border-2 border-yellow-300;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-3 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-forest-400 to-forest-600 rounded-full
+           transition-all duration-500 ease-out relative overflow-hidden;
+  }
+  
+  .progress-fill::after {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent
+           animate-pulse;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg
+           opacity-0 invisible transition-all duration-200 pointer-events-none;
+  }
+  
+  .tooltip-trigger:hover .tooltip {
+    @apply opacity-100 visible;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center
+           animate-in fade-in duration-300;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto
+           animate-in zoom-in-95 duration-300;
+  }
+
+  /* Notification */
+  .notification {
+    @apply fixed top-4 right-4 z-50 bg-white rounded-lg shadow-lg border-l-4 p-4
+           animate-in slide-in-from-right duration-300;
+  }
+  
+  .notification-success {
+    @apply border-l-forest-500;
+  }
+  
+  .notification-error {
+    @apply border-l-red-500;
+  }
+  
+  .notification-warning {
+    @apply border-l-yellow-500;
+  }
+  
+  .notification-info {
+    @apply border-l-blue-500;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-gradient-mushroom {
+    @apply bg-gradient-to-r from-mushroom-600 to-mushroom-800 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-forest {
+    @apply bg-gradient-to-r from-forest-600 to-forest-800 bg-clip-text text-transparent;
+  }
+  
+  .bg-pattern-mushroom {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="70" r="15" fill="%23f19a6b" opacity="0.1"/><path d="M35 70 Q50 50 65 70" fill="%2322c55e" opacity="0.1"/></svg>');
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .animate-in {
+    animation-fill-mode: both;
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slideUp {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .slide-in-from-right {
+    animation: slideInFromRight 0.3s ease-out;
+  }
+  
+  .zoom-in-95 {
+    animation: zoomIn95 0.3s ease-out;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInFromRight {
+  from { 
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-mushroom-300 rounded-full hover:bg-mushroom-400;
+}
+
+/* Selection */
+::selection {
+  @apply bg-mushroom-200 text-mushroom-900;
+}
+
+/* Focus Visible */
+.focus-visible {
+  @apply outline-none ring-4 ring-mushroom-300 ring-opacity-50;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
